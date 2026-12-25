@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkLens — check a suspicious message before you tap</title>
+<meta name="description" content="Free offline checker that explains the scam signals in a message or link, in plain language. Nothing you paste leaves your device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">🔎</div>
+  <div>
+    <h1>LinkLens</h1>
+    <p class="tagline">Paste a suspicious message. See <em>why</em> it looks risky — before you tap anything.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <label for="input">Message or link to check</label>
+    <textarea id="input" rows="6" placeholder="Example: URGENT your account will be locked. Verify now at paypa1-secure.example.xyz and send the OTP code we sent you"></textarea>
+    <div class="row">
+      <button id="check" class="primary" type="button">Check message</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <p class="privacy">🔒 Runs 100% on your device. No account, no upload, no tracking — it works offline, even on a cheap phone.</p>
+    <div class="samples">
+      <span>Try a sample:</span>
+      <button type="button" data-sample="0">Prize scam</button>
+      <button type="button" data-sample="1">Fake bank alert</button>
+      <button type="button" data-sample="2">Crypto giveaway</button>
+      <button type="button" data-sample="3">Normal message</button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden" aria-live="polite">
+    <div class="verdict-row">
+      <div id="badge" class="badge">—</div>
+      <div>
+        <h2 id="verdict-title">Result</h2>
+        <p id="verdict-sub"></p>
+      </div>
+      <div class="score"><span id="score">0</span><small>/100 risk</small></div>
+    </div>
+    <div class="meter" role="img" aria-label="Risk meter"><div id="meter-fill"></div></div>
+
+    <h3>Signals found</h3>
+    <ul id="flags" class="flags"></ul>
+    <p id="no-flags" class="hidden">No scam signals detected in this text. That is not a guarantee — stay careful with links in messages.</p>
+
+    <h3>What to do next</h3>
+    <ol id="steps"></ol>
+
+    <div class="row">
+      <button id="copy" type="button">Copy a report to share with family</button>
+      <span id="copied" class="hidden">Copied ✓</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p>LinkLens reads the text you paste and looks for patterns scammers reuse: lookalike domains
+    (<code>paypa1</code>, <code>g00gle</code>), brand names buried in subdomains, shortened links, raw IP
+    addresses, urgency and threats, prize lures, and requests for one-time codes, passwords, seed phrases,
+    gift cards, or “unlock” payments. Every signal is explained in plain language, so checking a message
+    also teaches you what to spot next time.</p>
+    <p>It is a warning aid, not a guarantee: a low score never proves a message is safe.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for GenHacks 2026 · AI, Agentic Systems, Cybersecurity &amp; Dev Tools track · Free and open source (MIT)</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
